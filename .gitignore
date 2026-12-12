@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+*.log
+*.sql
+*.zip
+*.tar.gz
+wp-config.php
+.env
