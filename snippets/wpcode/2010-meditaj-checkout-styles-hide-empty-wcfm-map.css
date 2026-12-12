@@ -1,0 +1,4 @@
+// WPCode ID: 2010 | Title: Meditaj: Checkout — styles (hide empty WCFM map) | Status: publish
+/* Checkout: WCFM-এর "user location" ম্যাপের খালি বাক্স (Google Map key নেই, location ঘরও নেই) লুকানো */
+.woocommerce-checkout #wcfmmp-user-locaton-map,
+.woocommerce-checkout .wcfmmp-user-locaton-map { display: none !important; }
