@@ -1,0 +1,137 @@
+// WPCode ID: 1902 | Title: Meditaj: Upload Prescription form (Contact Form 7) — styles | Status: publish
+/* =========================================================
+   Upload Prescription — Contact Form 7 (#2012)
+   হেডার (cms_block 1408) + ফুটার/মোবাইল পপআপ (cms_block 579, widget 02a577b)
+   আগের Elementor Pro ফর্মের মতো একই ডিজাইন
+   ========================================================= */
+
+/* ---------- Shared ---------- */
+.mdj-rx-form { position: relative; margin: 0; }
+.mdj-rx-form .mdj-rx { display: flex; align-items: flex-end; gap: 10px; }
+.mdj-rx-form .mdj-rx p { display: contents; } /* CF7-এর auto <p> লেআউট ভাঙবে না */
+.mdj-rx-form .mdj-rx br { display: none; }
+.mdj-rx-form .mdj-rx__field { flex: 1 1 50%; min-width: 0; display: block; margin: 0; cursor: pointer; }
+.mdj-rx-form .mdj-rx__label {
+	display: block; margin: 0 0 5px;
+	font-size: 16px; font-weight: 600; line-height: 1.6;
+	text-transform: uppercase; color: #242424; white-space: nowrap;
+}
+.mdj-rx-form .wpcf7-form-control-wrap { display: block; position: relative; }
+
+/* file input + "Choose File" বাটন */
+.mdj-rx-form input.mdj-rx__file {
+	display: block; width: 100%; max-width: 100%; height: auto; min-height: 0;
+	font-size: 13px; line-height: 1.4; color: #5b6b7f;
+	background: #ffffff;
+	border: 1px dashed rgba(0, 123, 255, .45) !important;
+	border-radius: 10px !important;
+	padding: 4px !important;
+	box-shadow: none; cursor: pointer;
+	transition: border-color .2s ease, background-color .2s ease;
+}
+.mdj-rx-form input.mdj-rx__file:hover { border-color: #007BFF !important; background: #f5f9ff; }
+.mdj-rx-form input.mdj-rx__file:focus-visible { outline: 2px solid #007BFF; outline-offset: 2px; }
+.mdj-rx-form input.mdj-rx__file::file-selector-button {
+	margin: 0 10px 0 0; padding: 6px 14px; border: 0; border-radius: 7px;
+	background: linear-gradient(90deg, #007BFF, #2ECC71);
+	color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer;
+	transition: filter .2s ease;
+}
+.mdj-rx-form input.mdj-rx__file::-webkit-file-upload-button {
+	margin: 0 10px 0 0; padding: 6px 14px; border: 0; border-radius: 7px;
+	background: linear-gradient(90deg, #007BFF, #2ECC71);
+	color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.mdj-rx-form input.mdj-rx__file:hover::file-selector-button { filter: brightness(1.08); }
+
+/* SUBMIT বাটন (থিমের ডিফল্ট বাটন রঙ বাদ দিতে !important) */
+.mdj-rx-form .mdj-rx__actions { flex: 1 1 50%; min-width: 0; display: flex; justify-content: center; align-items: center; position: relative; }
+.mdj-rx-form input.mdj-rx__btn {
+	height: 40px; min-height: 0; width: auto; margin: 0; padding: 0 20px;
+	border: 0; border-radius: 6px;
+	background: rgba(76, 175, 80, .68) !important; color: #ffffff !important;
+	font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: 0;
+	text-transform: uppercase; box-shadow: none; cursor: pointer;
+	transition: background-color .2s ease;
+}
+.mdj-rx-form input.mdj-rx__btn:hover,
+.mdj-rx-form input.mdj-rx__btn:focus { background: rgba(11, 79, 138, .63) !important; color: #ffffff !important; }
+.mdj-rx-form input.mdj-rx__btn:disabled { opacity: .6; cursor: wait; }
+.mdj-rx-form .wpcf7-spinner { position: absolute; top: 50%; right: -6px; margin: -12px 0 0; }
+
+/* ভুল/সফল মেসেজ */
+.mdj-rx-form .wpcf7-not-valid-tip { font-size: 11px; line-height: 1.3; margin-top: 3px; }
+.mdj-rx-form .wpcf7-response-output {
+	margin: 8px 0 0 !important; padding: 6px 10px !important;
+	font-size: 12px; line-height: 1.4; border-radius: 8px;
+}
+.mdj-rx-form.sent .wpcf7-response-output { border-color: #2ECC71 !important; color: #1e8f4f; background: #effbf4; }
+
+/* ---------- Header (desktop) — আগের মতো 500px চওড়া, মেসেজ হেডারের উচ্চতা বাড়াবে না ---------- */
+.elementor-1408 .elementor-widget-shortcode { width: 500px; max-width: 100%; }
+.elementor-1408 .mdj-rx-form .mdj-rx__file { padding: 3px !important; font-size: 12px; }
+.elementor-1408 .mdj-rx-form .mdj-rx__file::file-selector-button { padding: 4px 12px; font-size: 12px; }
+.elementor-1408 .mdj-rx-form .mdj-rx__file::-webkit-file-upload-button { padding: 4px 12px; font-size: 12px; }
+.elementor-1408 .mdj-rx-form .wpcf7-not-valid-tip {
+	position: absolute; left: 0; top: 100%; white-space: nowrap;
+}
+.elementor-1408 .mdj-rx-form .wpcf7-response-output {
+	position: absolute; left: 0; right: 0; top: calc(100% + 18px); z-index: 20;
+	background: #ffffff; box-shadow: 0 8px 20px rgba(15, 47, 74, .12);
+}
+
+/* ---------- Footer / mobile popup (আগের "Compact + Premium" ডিজাইন) ---------- */
+.elementor-element-02a577b .mdj-rx-form .mdj-rx { align-items: stretch; gap: 10px; }
+.elementor-element-02a577b .mdj-rx-form .mdj-rx__field {
+	padding: 10px 10px 8px;
+	border-radius: 14px;
+	background: linear-gradient(180deg, #ffffff, #f6fbff);
+	border: 1px solid rgba(15, 47, 74, .14);
+	box-shadow: 0 10px 22px rgba(15, 47, 74, .08);
+}
+.elementor-element-02a577b .mdj-rx-form .mdj-rx__label {
+	display: flex; align-items: center; gap: 8px;
+	margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .2px;
+	line-height: 1.4; color: #0f2f4a;
+}
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__file {
+	padding: 8px 10px !important; border-radius: 12px !important;
+	border: 1px dashed rgba(11, 94, 215, .35) !important;
+	background: #ffffff; font-size: 12px; line-height: 1.2;
+}
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__file:hover { border-color: rgba(10, 160, 110, .45) !important; }
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__file::file-selector-button {
+	padding: 8px 10px; margin-right: 10px; border-radius: 10px;
+	font-size: 11px; font-weight: 800; letter-spacing: .3px;
+	background: linear-gradient(135deg, #0b5ed7, #0aa06e);
+	box-shadow: 0 10px 18px rgba(11, 94, 215, .14);
+}
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__file::-webkit-file-upload-button {
+	padding: 8px 10px; margin-right: 10px; border-radius: 10px;
+	font-size: 11px; font-weight: 800; letter-spacing: .3px;
+	background: linear-gradient(135deg, #0b5ed7, #0aa06e);
+}
+.elementor-element-02a577b .mdj-rx-form .mdj-rx__actions { align-items: stretch; }
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__btn,
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__btn:hover,
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__btn:focus {
+	width: 100%; height: auto; min-height: 44px; padding: 12px 14px;
+	border-radius: 14px; font-size: 13px; font-weight: 900; letter-spacing: .7px;
+	background: linear-gradient(135deg, #0aa06e, #0b5ed7) !important;
+	box-shadow: 0 12px 22px rgba(10, 160, 110, .16);
+}
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__btn:hover { filter: brightness(1.06); }
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__file:focus,
+.elementor-element-02a577b .mdj-rx-form input.mdj-rx__btn:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(10, 160, 110, .16), 0 12px 22px rgba(15, 47, 74, .10);
+}
+.elementor-element-02a577b .mdj-rx-form .wpcf7-spinner { right: 8px; }
+
+@media (max-width: 767px) {
+	.elementor-element-02a577b .mdj-rx-form .mdj-rx { flex-direction: column; gap: 8px; }
+	.elementor-element-02a577b .mdj-rx-form .mdj-rx__field,
+	.elementor-element-02a577b .mdj-rx-form .mdj-rx__actions { flex: 0 0 auto; width: 100%; }
+	.elementor-element-02a577b .mdj-rx-form .mdj-rx__field { padding: 10px; }
+	.elementor-element-02a577b .mdj-rx-form input.mdj-rx__btn { padding: 11px 14px; min-height: 42px; }
+}

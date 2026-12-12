@@ -1,0 +1,142 @@
+// WPCode ID: 1999 | Title: Meditaj: Product page (Taj-style) — styles | Status: publish
+/* Meditaj Pharmacy — single product page (taj.com.bd-এর মতো), brand: #007BFF / #2ECC71 */
+
+/* দাম + "You save" badge এক সারিতে */
+.single-product .mdj-price-row { align-items: center; }
+.single-product .mdj-price-row .price { font-size: 26px; font-weight: 700; margin: 0; }
+.single-product .mdj-price-row .price del { font-size: 17px; font-weight: 400; opacity: .6; }
+.mdj-save {
+	display: inline-block;
+	padding: 5px 12px;
+	border-radius: 4px;
+	background: #007BFF;
+	color: #FFFFFF;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+.mdj-save .amount, .mdj-save bdi { color: #FFFFFF; }
+
+/* Add to Cart — সবুজ (পেজের বাটন + নিচের sticky বার) */
+.single-product .wd-single-add-cart .single_add_to_cart_button,
+.single-product .wd-sticky-btn .single_add_to_cart_button {
+	border-radius: 8px;
+	background-color: #2ECC71 !important;
+	color: #FFFFFF !important;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+}
+.single-product .wd-single-add-cart .single_add_to_cart_button { min-height: 48px; }
+.single-product .wd-single-add-cart .single_add_to_cart_button:hover,
+.single-product .wd-sticky-btn .single_add_to_cart_button:hover { background-color: #27b864 !important; }
+.single-product .wd-single-add-cart .stock.in-stock { color: #2ECC71; font-weight: 600; }
+
+/* মোবাইলের নিচের sticky Add to Cart বার — শুধু পুরো চওড়া বাটন, + / - quantity নেই */
+@media (max-width: 768.98px) {
+	.single-product .wd-sticky-btn form.cart { flex-wrap: nowrap; gap: 0; width: 100%; }
+	.single-product .wd-sticky-btn form.cart div.quantity { display: none !important; }
+	.single-product .wd-sticky-btn form.cart .single_add_to_cart_button {
+		flex: 1 1 auto !important;
+		width: 100% !important;
+		min-height: 46px;
+		justify-content: center;
+		padding-inline-start: 20px !important;
+		padding-inline-end: 20px !important;
+		border-radius: 0;
+	}
+}
+
+/* Category */
+.mdj-cat { font-size: 14px; color: #5b6b7f; }
+.mdj-cat-label { font-weight: 600; color: #12263f; margin-right: 6px; }
+.mdj-cat a { color: #007BFF; text-decoration: underline; }
+
+/* ভরসার ৩ কলাম */
+.mdj-trust {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 22px;
+	padding: 22px 24px;
+	border: 1px solid #e3ebf5;
+	border-radius: 12px;
+	background: #f4f7fb;
+}
+.mdj-trust-item { display: flex; align-items: flex-start; gap: 14px; }
+.mdj-trust-icon {
+	flex: 0 0 46px;
+	height: 46px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: #FFFFFF;
+	color: #007BFF;
+	box-shadow: 0 3px 10px rgba(0, 123, 255, .12);
+}
+.mdj-trust-title {
+	margin: 2px 0 4px;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: .2px;
+	text-transform: uppercase;
+	color: #12263f;
+}
+.mdj-trust-text { margin: 0; font-size: 13px; line-height: 1.55; color: #5b6b7f; }
+@media (max-width: 1024px) { .mdj-trust { gap: 16px; padding: 18px; } }
+@media (max-width: 767px) { .mdj-trust { grid-template-columns: 1fr; } }
+
+/* ট্যাব — Taj-এর মতো: পাশাপাশি জোড়া বাক্স, সক্রিয়টা হালকা রঙে, নিচে বর্ডার দেওয়া প্যানেল */
+.single-product .woocommerce-tabs .wd-nav-tabs-wrapper { text-align: left; justify-content: flex-start; border-bottom: 0; margin-bottom: 0; }
+.single-product .woocommerce-tabs .wd-nav-tabs { justify-content: flex-start; flex-wrap: wrap; gap: 0; margin: 0; }
+.single-product .woocommerce-tabs .wd-nav-tabs > li { margin: 0; }
+.single-product .woocommerce-tabs .wd-nav-tabs > li > a {
+	padding: 14px 20px;
+	border: 1px solid #e3ebf5;
+	border-left-width: 0;
+	border-bottom: 0;
+	border-radius: 0;
+	background: #FFFFFF;
+	color: #12263f;
+	font-size: 15px;
+	font-weight: 500;
+	box-shadow: none;
+}
+.single-product .woocommerce-tabs .wd-nav-tabs > li:first-child > a { border-left-width: 1px; }
+.single-product .woocommerce-tabs .wd-nav-tabs > li > a .nav-link-text { text-transform: none; letter-spacing: 0; }
+.single-product .woocommerce-tabs .wd-nav-tabs > li > a:hover { color: #007BFF; }
+.single-product .woocommerce-tabs .wd-nav-tabs > li.active > a { background: #f4f7fb; color: #007BFF; }
+.single-product .woocommerce-tabs .wd-nav-tabs .nav-link-text:after { display: none; }
+.single-product .woocommerce-tabs .woocommerce-Tabs-panel {
+	padding: 26px;
+	border: 1px solid #e3ebf5;
+	border-radius: 0;
+	background: #FFFFFF;
+}
+
+/* ট্যাবের ভেতরের লেখা */
+.mdj-tab { color: #41505f; font-size: 15px; line-height: 1.7; }
+.mdj-h { display: block; margin: 26px 0 12px; font-size: 15px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; color: #12263f; }
+.mdj-tab ul.mdj-check { margin: 0 0 10px; padding: 0; list-style: none; }
+.mdj-tab ul.mdj-check li { position: relative; margin: 0 0 9px; padding-left: 28px; }
+.mdj-tab ul.mdj-check li:before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: .35em;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #2ECC71 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.mdj-tab a { color: #007BFF; }
+.mdj-faq { margin: 0 0 10px; border: 1px solid #e3ebf5; border-radius: 8px; background: #f9fbfd; }
+.mdj-faq summary { padding: 13px 16px; font-weight: 600; color: #12263f; cursor: pointer; }
+.mdj-faq[open] summary { color: #007BFF; }
+.mdj-faq p { margin: 0; padding: 0 16px 14px; }
+@media (max-width: 767px) {
+	.single-product .woocommerce-tabs .woocommerce-Tabs-panel { padding: 18px; }
+	.single-product .mdj-price-row .price { font-size: 22px; }
+}

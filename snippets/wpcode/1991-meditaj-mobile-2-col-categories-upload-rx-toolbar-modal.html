@@ -1,0 +1,196 @@
+// WPCode ID: 1991 | Title: Meditaj: Mobile 2-col Categories + Upload Rx Toolbar Modal | Status: publish
+<!-- Meditaj: Mobile 2-col Category Grid + Mobile Upload Rx Bottom Bar Modal -->
+<style id="meditaj-mobile-fixes-css">
+/* 1. Homepage Category Grid: 2 cards per row on mobile (desktop keeps 5, tablet keeps 4) */
+@media (max-width: 640px) {
+	body .msbc .msbc-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 10px !important;
+	}
+	body .msbc .msbc-card {
+		min-height: 112px !important;
+		padding: 14px 10px !important;
+		gap: 8px !important;
+	}
+	body .msbc .msbc-icon {
+		width: 36px !important;
+		height: 36px !important;
+	}
+	body .msbc .msbc-icon img,
+	body .msbc .msbc-icon svg {
+		width: 30px !important;
+		height: 30px !important;
+	}
+	body .msbc .msbc-en {
+		font-size: 13px !important;
+		line-height: 1.3 !important;
+	}
+}
+
+/* 2. Mobile/Tablet Upload Prescription: remove awkward permanent fixed box; open cleanly from bottom toolbar */
+@media (max-width: 1024px) {
+	.elementor-579 .elementor-element.elementor-element-6c0f08f:not(.msbc-rx-open) {
+		display: none !important;
+	}
+	body.msbc-rx-modal-active {
+		overflow: hidden !important;
+	}
+	body.msbc-rx-modal-active .wd-footer {
+		position: relative !important;
+		z-index: 10000 !important;
+	}
+	.elementor-579 .elementor-element.elementor-element-6c0f08f.msbc-rx-open {
+		display: flex !important;
+		position: fixed !important;
+		left: 50% !important;
+		right: auto !important;
+		top: 50% !important;
+		bottom: auto !important;
+		transform: translate(-50%, -50%) !important;
+		width: calc(100vw - 32px) !important;
+		max-width: 400px !important;
+		max-height: 85vh !important;
+		overflow-y: auto !important;
+		margin: 0 !important;
+		padding: 38px 18px 18px !important;
+		border-radius: 18px !important;
+		background: #ffffff !important;
+		background-image: none !important;
+		box-shadow: 0 24px 48px rgba(16, 42, 67, 0.28) !important;
+		z-index: 10001 !important;
+	}
+	.elementor-579 .elementor-element.elementor-element-6c0f08f.msbc-rx-open .elementor-element-02a577b {
+		width: 100% !important;
+	}
+}
+
+.msbc-rx-backdrop {
+	display: none;
+	position: fixed;
+	inset: 0;
+	background: rgba(16, 42, 67, 0.56);
+	backdrop-filter: blur(3px);
+	z-index: 9999;
+}
+body.msbc-rx-modal-active .msbc-rx-backdrop {
+	display: block;
+}
+
+.msbc-rx-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 30px;
+	height: 30px;
+	border: 0;
+	border-radius: 50%;
+	background: #eef4fa;
+	color: #102a43;
+	font-size: 20px;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	padding: 0;
+}
+.msbc-rx-close:hover {
+	background: #dce8f5;
+}
+
+.wd-toolbar .wd-upload-rx .wd-tools-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.wd-toolbar .wd-upload-rx svg {
+	width: 19px;
+	height: 19px;
+	stroke: currentColor;
+	fill: none;
+	stroke-width: 1.9;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+</style>
+
+<script id="meditaj-mobile-fixes-js">
+(function () {
+	function initUploadRxMobile() {
+		var rxContainer = document.querySelector('.elementor-579 .elementor-element-6c0f08f');
+		var toolbar = document.querySelector('.wd-toolbar');
+
+		function openModal(e) {
+			if (e) e.preventDefault();
+			if (!rxContainer) return;
+			rxContainer.classList.add('msbc-rx-open');
+			document.body.classList.add('msbc-rx-modal-active');
+		}
+
+		function closeModal() {
+			if (!rxContainer) return;
+			rxContainer.classList.remove('msbc-rx-open');
+			document.body.classList.remove('msbc-rx-modal-active');
+		}
+
+		if (rxContainer && !rxContainer.querySelector('.msbc-rx-close')) {
+			var closeBtn = document.createElement('button');
+			closeBtn.type = 'button';
+			closeBtn.className = 'msbc-rx-close';
+			closeBtn.setAttribute('aria-label', 'Close Upload Prescription');
+			closeBtn.innerHTML = '&times;';
+			rxContainer.appendChild(closeBtn);
+			closeBtn.addEventListener('click', closeModal);
+		}
+
+		var backdrop = document.querySelector('.msbc-rx-backdrop');
+		if (!backdrop && rxContainer) {
+			backdrop = document.createElement('div');
+			backdrop.className = 'msbc-rx-backdrop';
+			document.body.appendChild(backdrop);
+			backdrop.addEventListener('click', closeModal);
+		}
+
+		if (toolbar && rxContainer && !toolbar.querySelector('.wd-upload-rx')) {
+			var item = document.createElement('div');
+			item.className = 'wd-tools-element wd-upload-rx';
+			item.innerHTML =
+				'<a href="#upload-prescription" rel="nofollow" aria-label="Upload Prescription">' +
+					'<span class="wd-tools-icon" aria-hidden="true">' +
+						'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 14.5 12 12l2.5 2.5"/></svg>' +
+					'</span>' +
+					'<span class="wd-toolbar-label">Upload Rx</span>' +
+				'</a>';
+
+			var wishlistEl = toolbar.querySelector('.wd-header-wishlist');
+			if (wishlistEl) {
+				toolbar.insertBefore(item, wishlistEl);
+			} else {
+				toolbar.appendChild(item);
+			}
+			item.querySelector('a').addEventListener('click', openModal);
+		}
+
+		var footerTrigger = document.querySelector('.elementor-repeater-item-3785923 a');
+		if (footerTrigger && rxContainer) {
+			footerTrigger.addEventListener('click', function (e) {
+				if (window.innerWidth <= 1024) {
+					openModal(e);
+				}
+			});
+		}
+
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && document.body.classList.contains('msbc-rx-modal-active')) {
+				closeModal();
+			}
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initUploadRxMobile);
+	} else {
+		initUploadRxMobile();
+	}
+})();
+</script>
