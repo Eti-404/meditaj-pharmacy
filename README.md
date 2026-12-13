@@ -1,21 +1,19 @@
 # Meditaj Pharmacy
 
-WordPress, WooCommerce, and WCFM Multivendor Pharmacy project repository, live WPCode custom codebase, and site audit for **https://pharmacy.meditaj.com**.
+WordPress/WooCommerce storefront backup, WPCode custom snippets, and site notes for [pharmacy.meditaj.com](https://pharmacy.meditaj.com).
 
-## Current Status (2026-12-13)
-- **Live URL:** https://pharmacy.meditaj.com (`HTTP 200`, ~377 KB homepage HTML)
-- **CMS / Runtime:** WordPress `7.2`, PHP `8.3.37` (Hostinger)
-- **Active Theme:** Woodmart `8.3.7` + Woodmart Core `1.1.5` (with Elementor `4.4.3`)
-- **Commerce & Marketplace:** WooCommerce `11.3.2` (`BDT`), WCFM Frontend Manager `6.8.2`, WCFM Multivendor Marketplace `3.8.4`, WCFM Membership `2.12.1`, Bangladeshi Payment Gateways `4.1.0`
-- **Custom Code:** 14 published WPCode snippets (bKash TrxID duplicate checks, Woodmart/WooCommerce crash guard, Taj-style product page, simplified checkout, WCFM vendor category lock, Bangla category names, Upload Prescription CF7 modal)
-- **Management:** WPVibe plugin `1.25.2` connected (verified read access)
+The store runs on Woodmart (8.3.7) with WooCommerce (11.3.2, `BDT`), WCFM Multivendor (Frontend Manager, Marketplace, and Membership), and Bangladeshi Payment Gateways (QR code checkout). Instead of a child theme or custom plugin, the custom checkout rules, product page layout, Bangla category grid, and prescription upload flow are all implemented as 14 WPCode snippets in `snippets/wpcode/`.
 
-## Repository Contents
-- `ANALYSIS.md` — Architecture, storefront, multivendor, checkout, and UX audit
-- `STATUS.md` — Current production snapshot (2026-12-13)
-- `docs/platform-and-plugins.md` — WordPress environment, theme, and 25 installed plugins
-- `docs/content-and-catalog.md` — Pages, menus, products, and taxonomy findings
-- `docs/companion-meditaj-plugin.md` — Relationship to `kamrulhasan2/Meditaj` (`EG Care` doctor calling/appointment plugin)
-- `docs/known-issues.md` — Missing H1/SEO meta, leftover Woodmart Vegetables demo slugs/categories
-- `snippets/wpcode/` — All 14 live published WPCode customizations (PHP/CSS/HTML)
-- `forms/cf7-forms.md` — Contact Form 7 definitions exported from the live database
+## Inside this repo
+
+- `snippets/wpcode/` - all 14 live WPCode PHP/CSS/HTML snippets (bKash TrxID duplicate checks, Woodmart/WooCommerce safety guard, Taj-style product page, simplified checkout, WCFM category restrictions, Rx upload modal)
+- `forms/cf7-forms.md` - Contact Form 7 forms (`Upload Prescription` and contact forms)
+- `docs/platform-and-plugins.md` - WordPress, theme, and active plugin list
+- `docs/content-and-catalog.md` - pages, menus, and product catalog state
+- `docs/related-meditaj-portal.md` - boundary note for the main `meditaj.com` doctor portal
+- `docs/known-issues.md` - demo leftovers and SEO items to clean up
+- `ANALYSIS.md` and `STATUS.md` - site review and current state
+
+## Current state
+
+The storefront loads (`HTTP 200`, maintenance screen is turned off). Only 3 products are currently published (one of them is `Demo test product`) while 36 pharmacy items are `archived`. There are also a few Woodmart "Vegetables" demo leftovers (`home-vegetables` slug, `/ideas-for-breakfest/`, `Burgers` category, UK demo text on Store Locations) and no homepage `<h1>` or meta description yet.

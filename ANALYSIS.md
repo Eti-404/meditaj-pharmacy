@@ -1,30 +1,24 @@
-# Comprehensive Site Analysis — Meditaj Pharmacy
+# Site Analysis - Meditaj Pharmacy
 
-**Target:** https://pharmacy.meditaj.com  
-**Analyzed:** 2026-12-13
+Checked `https://pharmacy.meditaj.com` on Dec 13, 2026.
 
-## 1. Architecture Overview
-Meditaj Pharmacy is a Bangladesh-focused (`BDT`) multivendor online pharmacy built on **WordPress `7.2`** (PHP `8.3.37`), **Woodmart `8.3.7`**, **WooCommerce `11.3.2`**, and the **WCFM Multivendor** suite (`Frontend Manager`, `Multivendor Marketplace`, `Multivendor Membership`). Local payments are handled via **Bangladeshi Payment Gateways `4.1.0`** (bKash/Nagad/Rocket QR).
+## How it's built
 
-Rather than using a child theme or custom plugin, all bespoke business logic and UI styling have been implemented via **14 published WPCode snippets** (`wpcode` CPT, exported in `snippets/wpcode/`).
+The store uses WordPress 7.2 (PHP 8.3.37 on Hostinger), Woodmart 8.3.7, Elementor 4.4.3, WooCommerce 11.3.2 (`BDT`), WCFM Multivendor, and Bangladeshi Payment Gateways 4.1.0.
 
-## 2. Custom Business Logic (WPCode Snippets)
-- **Payment Integrity (`2023`):** `Meditaj Pharmacy - bKash TrxID checks (no duplicates)` enforces uniqueness on bKash transaction IDs at checkout.
-- **Stability Guard (`2021`):** `Guard — Woodmart crash when WooCommerce is off` prevents fatal Woodmart errors if WooCommerce is temporarily disabled.
-- **Streamlined Checkout (`2009`, `2010`):** Restricts checkout fields to Name, Address, Division, Phone, and Email, and hides empty WCFM map containers.
-- **Vendor Governance (`1899`):** `WCFM vendors — allowed categories (admin controlled)` restricts which categories multivendor sellers can list under.
-- **Bilingual Category System (`1878`, `1991`):** Bilingual English + Bangla category grid (`Shop by Category grid + Bangla name field`) and 2-column mobile category layout.
-- **Prescription Upload Flow (`1902`, `1991`):** Toolbar modal + styled Contact Form 7 (`ID 2012`) for uploading medical prescriptions (`Upload Rx`).
-- **Taj-Style Product Page (`1998`, `1999`, `2001`, `2011`):** Custom save badge, trust strip, quantity row, stock/delivery line, rating stars under title, and tabs.
-- **NAFTU Integrations (`1817`, `1818`):** Custom snippets `NAFTU` and `NAFTU 2`.
+All custom behavior lives in 14 published WPCode snippets (`snippets/wpcode/`):
+- **bKash TrxID validation (`2023`):** blocks duplicate bKash transaction IDs during checkout.
+- **Woodmart crash guard (`2021`):** stops Woodmart from throwing fatal errors if WooCommerce is deactivated.
+- **Checkout cleanup (`2009`, `2010`):** trims checkout down to Name, Address, Division, Phone, and Email, and hides the empty WCFM map block.
+- **Vendor category control (`1899`):** restricts which product categories WCFM vendors can pick.
+- **Category grid and Bangla names (`1878`, `1991`):** adds Bangla category names and a 2-column mobile layout.
+- **Prescription upload (`1902`, `1991`):** adds an Upload Rx toolbar modal wired to Contact Form 7 (`ID 2012`).
+- **Product page layout (`1998`, `1999`, `2001`, `2011`):** adds the save badge, trust strip, quantity row, stock/delivery line, rating stars under the title, and custom tabs.
+- **NAFTU (`1817`, `1818`):** two site-specific custom snippets.
 
-## 3. Gaps & Technical Debt
-- **Woodmart Demo Leftovers:** Homepage slug `home-vegetables`, blog slug `ideas-for-breakfest`, demo category `Burgers`, demo product `Demo test product`, and uncustomized `Store Locations` / `Promotions` pages from the Woodmart Vegetables demo.
-- **SEO & Accessibility:** Missing homepage `<h1>` and meta description; no SEO plugin installed.
-- **Catalog State:** 36 pharmacy products are `archived` while only 3 products (including `Demo test product`) are `publish`.
+## Issues to clean up
 
-## 4. Recommended Next Steps
-1. Install Rank Math / SEO plugin, add a proper `<h1>` and meta description on `/`, and rename slugs (`home-vegetables`, `ideas-for-breakfest`).
-2. Delete/unpublish Woodmart demo leftovers (`Burgers` category, `Demo test product`, London `Store Locations`, `Vegetables` promotions).
-3. Review and publish the 36 archived pharmacy products once pricing/stock are verified.
-4. Consolidate the 14 WPCode snippets into a version-controlled mu-plugin or child theme.
+1. **Woodmart demo leftovers:** The front page is still slugged `home-vegetables`, the blog page is `/ideas-for-breakfest/`, the `Burgers` category and `Demo test product` (`1900`) are still live, `Store Locations` still has a London address, `Promotions` still mentions vegetables, and `About Us` has the typo "Meditaj Phermacy".
+2. **SEO gaps:** Homepage has no `<h1>` and no `<meta name="description">`, and no SEO plugin is installed.
+3. **Product catalog:** 36 real pharmacy products are sitting in `archived` status while only 3 products are published.
+4. **Admin cleanup:** `WP File Manager` and `Temporary Login Without Password` are active, `Privacy Policy` and `Refund and Returns Policy` are still drafts, and 5 draft WPCode snippets are unused.
