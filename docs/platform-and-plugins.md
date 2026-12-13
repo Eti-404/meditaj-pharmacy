@@ -3,8 +3,6 @@
 ## Environment
 - **Site URL:** https://pharmacy.meditaj.com
 - **WordPress:** `7.2`
-- **PHP:** `8.3.37`
-- **Hosting Stack:** Hostinger + LiteSpeed Cache
 - **Show on front:** Static page (`page_on_front = 1070`, `Home Vegetables` at `/`)
 - **Posts page:** `page_for_posts = 23` (`Blog` at `/ideas-for-breakfest/`)
 - **WooCommerce Currency:** `BDT`

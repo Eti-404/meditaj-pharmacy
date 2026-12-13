@@ -4,7 +4,7 @@ Checked `https://pharmacy.meditaj.com` on Dec 13, 2026.
 
 ## How it's built
 
-The store uses WordPress 7.2 (PHP 8.3.37 on Hostinger), Woodmart 8.3.7, Elementor 4.4.3, WooCommerce 11.3.2 (`BDT`), WCFM Multivendor, and Bangladeshi Payment Gateways 4.1.0.
+The store uses WordPress 7.2, Woodmart 8.3.7, Elementor 4.4.3, WooCommerce 11.3.2 (`BDT`), WCFM Multivendor, and Bangladeshi Payment Gateways 4.1.0.
 
 All custom behavior lives in 14 published WPCode snippets (`snippets/wpcode/`):
 - **bKash TrxID validation (`2023`):** blocks duplicate bKash transaction IDs during checkout.
